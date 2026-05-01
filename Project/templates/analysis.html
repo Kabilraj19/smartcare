@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Heart Risk Analysis | Smart Heart Care</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f7fb;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+.navbar{
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Hero Section */
+.hero{
+    background:linear-gradient(135deg,#0d6efd,#0dcaf0);
+    color:white;
+    padding:50px 20px;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.hero h2{
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.hero p{
+    opacity:0.9;
+}
+
+/* Card */
+.card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card-body{
+    padding:40px;
+}
+
+/* Labels */
+label{
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+/* Inputs */
+.form-control,.form-select{
+    height:50px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    transition:0.3s;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#0d6efd;
+    box-shadow:0 0 0 0.2rem rgba(13,110,253,0.15);
+}
+
+/* Row spacing */
+.row > div{
+    margin-bottom:10px;
+}
+
+/* Button */
+.btn-danger{
+    background:linear-gradient(135deg,#dc3545,#ff6b6b);
+    border:none;
+    border-radius:30px;
+    padding:12px 40px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.btn-danger:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(220,53,69,0.3);
+}
+
+/* Footer */
+footer{
+    margin-top:60px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .card-body{
+        padding:25px;
+    }
+    .hero{
+        padding:30px 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark px-4">
+    <a class="navbar-brand fw-bold" href="/home">🫀 Smart Heart Care</a>
+
+    <div class="navbar-nav ms-auto flex-row gap-4">
+        <a class="nav-link" href="/home">Home</a>
+        <a class="nav-link active" href="/analysis">Analysis</a>
+        <a class="nav-link" href="/dashboard">Dashboard</a>
+        <a class="nav-link" href="/about">About</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <div class="hero">
+        <h2>Heart Disease Risk Analysis</h2>
+        <p>Answer simple health & lifestyle questions</p>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label>Age</label>
+                        <input type="number" name="age" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Gender</label>
+                        <select name="gender" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>High Blood Pressure</label>
+                        <select name="bp" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="110">No</option>
+                            <option value="130">Sometimes</option>
+                            <option value="150">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Cholesterol Level</label>
+                        <select name="cholesterol" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="180">Normal</option>
+                            <option value="220">Borderline</option>
+                            <option value="260">High</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Resting Heart Rate</label>
+                        <select name="heart_rate" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="65">Normal</option>
+                            <option value="80">Slightly High</option>
+                            <option value="95">High</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Body Mass Index</label>
+                        <select name="bmi" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="21">Normal</option>
+                            <option value="26">Overweight</option>
+                            <option value="32">Obese</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Diabetes</label>
+                        <select name="diabetes" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Smoking</label>
+                        <select name="smoking" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Exercise Frequency</label>
+                        <select name="exercise" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="2">Daily</option>
+                            <option value="1">2-3 times/week</option>
+                            <option value="0">Rarely</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Diet Type</label>
+                        <select name="diet" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="2">Healthy</option>
+                            <option value="1">Moderate</option>
+                            <option value="0">Junk Food</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Alcohol Consumption</label>
+                        <select name="alcohol" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="0">No</option>
+                            <option value="1">Occasionally</option>
+                            <option value="2">Frequently</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Stress Level</label>
+                        <select name="stress" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="0">Low</option>
+                            <option value="1">Moderate</option>
+                            <option value="2">High</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Sleep Duration</label>
+                        <select name="sleep" class="form-select" required>
+                            <option value="">Select</option>
+                            <option value="8">7-8 hours</option>
+                            <option value="6">5-6 hours</option>
+                            <option value="4">Less than 5 hours</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-danger">
+                        🧠 Analyze Risk
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-4">
+    <h6 class="mb-1">🫀 Smart Heart Care</h6>
+    <small>AI Healthcare Prediction Platform | © 2026</small>
+</footer>
+
+</body>
+</html>

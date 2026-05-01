@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prediction Result | Smart Heart Care</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#eef5ff,#f8fbff);
+    font-family: "Segoe UI",sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+    backdrop-filter: blur(10px);
+}
+
+/* HEADER */
+.medical-header{
+    background: linear-gradient(135deg,#0d6efd,#00c6ff);
+    color:white;
+    padding:50px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* RESULT CARD */
+.result-card{
+    border-radius:25px;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    border:none;
+}
+
+/* ICON */
+.risk-icon{
+    font-size:70px;
+    animation: pulse 1.5s infinite;
+}
+
+/* TEXT */
+.risk-box{
+    font-size:55px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+/* ANIMATION */
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+/* INFO CARDS */
+.info-card{
+    border:none;
+    border-radius:20px;
+    background:rgba(255,255,255,0.9);
+    transition:0.4s;
+}
+
+.info-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* BUTTON */
+.btn-main{
+    border-radius:50px;
+    padding:12px 35px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-main:hover{
+    transform:translateY(-3px);
+}
+
+/* PROGRESS */
+.progress{
+    height:30px;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    font-weight:600;
+    font-size:14px;
+}
+
+/* BADGE */
+.badge{
+    border-radius:30px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .risk-box{
+        font-size:40px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 shadow-sm">
+<a class="navbar-brand fw-bold" href="/home">🫀 Smart Heart Care</a>
+
+<div class="navbar-nav ms-auto">
+<a class="nav-link" href="/home">Home</a>
+<a class="nav-link" href="/analysis">Analysis</a>
+<a class="nav-link" href="/dashboard">Dashboard</a>
+<a class="nav-link" href="/about">About</a>
+</div>
+</nav>
+
+<div class="container mt-5">
+
+<!-- HEADER -->
+<div class="medical-header mb-5">
+<h2 class="fw-bold"><i class="fa-solid fa-heart-pulse"></i> Heart Risk Assessment</h2>
+<p class="mt-2">AI Powered Clinical Prediction System</p>
+</div>
+
+<!-- RESULT CARD -->
+<div class="card result-card shadow-lg">
+<div class="card-body text-center p-5">
+
+<h4 class="mb-4 fw-semibold">Prediction Result</h4>
+
+{% if risk == "High Risk" %}
+
+<div class="text-danger">
+    <div class="risk-icon"><i class="fa-solid fa-heart-circle-exclamation"></i></div>
+    <div class="risk-box">HIGH RISK</div>
+</div>
+
+<span class="badge bg-danger mt-3 px-4 py-2 fs-6">
+⚠ Immediate Medical Attention Required
+</span>
+
+{% else %}
+
+<div class="text-success">
+    <div class="risk-icon"><i class="fa-solid fa-heart-circle-check"></i></div>
+    <div class="risk-box">LOW RISK</div>
+</div>
+
+<span class="badge bg-success mt-3 px-4 py-2 fs-6">
+✅ Healthy Condition
+</span>
+
+{% endif %}
+
+<p class="text-muted mt-4 px-md-5">
+This prediction is generated using machine learning based on your clinical data.
+Please consult a healthcare professional for accurate medical advice.
+</p>
+
+<!-- PROGRESS -->
+<div class="progress mt-4">
+
+{% if risk == "High Risk" %}
+<div class="progress-bar bg-danger progress-bar-striped progress-bar-animated"
+style="width:85%">
+85% Risk Level
+</div>
+{% else %}
+<div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+style="width:30%">
+30% Risk Level
+</div>
+{% endif %}
+
+</div>
+
+</div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div class="row mt-5 g-4">
+
+<!-- DIET -->
+<div class="col-md-6">
+<div class="card info-card shadow-sm h-100">
+<div class="card-body p-4">
+
+<h4 class="text-center mb-4 text-primary fw-bold">
+<i class="fa-solid fa-apple-whole"></i> Diet Plan
+</h4>
+
+{% if risk == "High Risk" %}
+<ul class="list-group list-group-flush">
+<li class="list-group-item">🥗 Increase fiber intake</li>
+<li class="list-group-item">🐟 Omega-3 rich foods</li>
+<li class="list-group-item">🧂 Reduce salt intake</li>
+<li class="list-group-item">🚫 Avoid fried foods</li>
+<li class="list-group-item">🍖 Limit red meat</li>
+</ul>
+{% else %}
+<ul class="list-group list-group-flush">
+<li class="list-group-item">🥦 Balanced diet</li>
+<li class="list-group-item">🌾 Whole grains</li>
+<li class="list-group-item">💧 Drink water</li>
+<li class="list-group-item">🍬 Reduce sugar</li>
+<li class="list-group-item">⏰ Regular meals</li>
+</ul>
+{% endif %}
+
+</div>
+</div>
+</div>
+
+<!-- EXERCISE -->
+<div class="col-md-6">
+<div class="card info-card shadow-sm h-100">
+<div class="card-body p-4">
+
+<h4 class="text-center mb-4 text-success fw-bold">
+<i class="fa-solid fa-person-running"></i> Exercise Plan
+</h4>
+
+{% if risk == "High Risk" %}
+<ul class="list-group list-group-flush">
+<li class="list-group-item">🚶 Light walking (20-30 min)</li>
+<li class="list-group-item">🧘 Yoga & breathing</li>
+<li class="list-group-item">⚠ Avoid heavy workouts</li>
+<li class="list-group-item">🧠 Reduce stress</li>
+<li class="list-group-item">👨‍⚕ Consult doctor</li>
+</ul>
+{% else %}
+<ul class="list-group list-group-flush">
+<li class="list-group-item">🏃 Cardio daily</li>
+<li class="list-group-item">🚴 Cycling / swimming</li>
+<li class="list-group-item">🏋 Strength training</li>
+<li class="list-group-item">🧘 Yoga</li>
+<li class="list-group-item">🔥 Stay active</li>
+</ul>
+{% endif %}
+
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- BUTTONS -->
+<div class="text-center mt-5 mb-5">
+
+<a href="/analysis" class="btn btn-danger btn-main shadow">
+<i class="fa-solid fa-rotate"></i> New Analysis
+</a>
+
+<a href="/dashboard" class="btn btn-outline-dark btn-main ms-3 shadow">
+<i class="fa-solid fa-chart-line"></i> Dashboard
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
